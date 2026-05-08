@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emotion Detection JS Demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="stage" aria-label="Camera emotion detection">
+        <video id="video" autoplay muted playsinline></video>
+        <canvas id="overlay"></canvas>
+        <div class="readout">
+          <span id="status">Idle</span>
+          <strong id="topEmotion">No face</strong>
+        </div>
+      </section>
+
+      <aside class="controls" aria-label="Controls">
+        <div>
+          <p class="eyebrow">Browser SDK</p>
+          <h1>Facial emotion detection</h1>
+        </div>
+
+        <div class="actions">
+          <button id="startButton" type="button">Start camera</button>
+          <button id="stopButton" type="button" disabled>Stop</button>
+        </div>
+
+        <label class="field">
+          Backend
+          <select id="backend">
+            <option value="webgl">WebGL</option>
+            <option value="wasm">WASM</option>
+            <option value="cpu">CPU</option>
+          </select>
+        </label>
+
+        <label class="toggle">
+          <input id="debug" type="checkbox" />
+          Debug logs
+        </label>
+
+        <dl class="metrics">
+          <div>
+            <dt>Faces</dt>
+            <dd id="faceCount">0</dd>
+          </div>
+          <div>
+            <dt>Latency</dt>
+            <dd id="latency">-- ms</dd>
+          </div>
+        </dl>
+
+        <div class="logPanel">
+          <div class="logHeader">
+            <span>Logs</span>
+            <button id="copyLogsButton" type="button">Copy</button>
+          </div>
+          <pre id="logs"></pre>
+        </div>
+      </aside>
+    </main>
+
+    <script src="../dist/index.global.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

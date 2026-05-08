@@ -1,0 +1,215 @@
+:root {
+  --ink: #12130f;
+  --muted: #62685e;
+  --panel: #f6f1df;
+  --edge: #22251f;
+  --accent: #20d6a3;
+  --accent-strong: #f2654b;
+  --surface: #fbf8ef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  background:
+    linear-gradient(135deg, rgba(32, 214, 163, 0.26), transparent 32%),
+    linear-gradient(315deg, rgba(242, 101, 75, 0.22), transparent 36%),
+    var(--surface);
+}
+
+button,
+select {
+  font: inherit;
+}
+
+button {
+  min-height: 42px;
+  border: 2px solid var(--edge);
+  color: var(--ink);
+  background: var(--accent);
+  box-shadow: 4px 4px 0 var(--edge);
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+select {
+  width: 100%;
+  min-height: 42px;
+  border: 2px solid var(--edge);
+  background: white;
+  padding: 0 10px;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 22px;
+  min-height: 100vh;
+  padding: 22px;
+}
+
+.stage {
+  position: relative;
+  min-height: calc(100vh - 44px);
+  overflow: hidden;
+  border: 3px solid var(--edge);
+  background: #101310;
+}
+
+video,
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.readout {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  color: white;
+  background: rgba(18, 19, 15, 0.76);
+  backdrop-filter: blur(12px);
+}
+
+.readout strong {
+  font-size: clamp(22px, 4vw, 54px);
+  line-height: 1;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: 22px;
+  border: 3px solid var(--edge);
+  background: var(--panel);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent-strong);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.02;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field,
+.toggle {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.toggle {
+  grid-template-columns: 20px 1fr;
+  align-items: center;
+  color: var(--ink);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+}
+
+.metrics div {
+  border: 2px solid var(--edge);
+  padding: 12px;
+  background: white;
+}
+
+dt {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+dd {
+  margin: 4px 0 0;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.logPanel {
+  display: grid;
+  min-height: 180px;
+  border: 2px solid var(--edge);
+  background: #11130f;
+  color: #c7ffe8;
+}
+
+.logHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border-bottom: 2px solid var(--edge);
+  color: white;
+}
+
+.logHeader button {
+  min-height: 30px;
+  padding: 0 10px;
+  box-shadow: none;
+}
+
+pre {
+  margin: 0;
+  max-height: 220px;
+  overflow: auto;
+  padding: 10px;
+  white-space: pre-wrap;
+  font: 12px/1.45 "SF Mono", Consolas, monospace;
+}
+
+@media (max-width: 860px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .stage {
+    min-height: 62vh;
+  }
+
+  .controls {
+    min-height: auto;
+  }
+}

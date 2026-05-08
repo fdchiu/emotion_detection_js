@@ -1,0 +1,35 @@
+{
+  "name": "emotion-detection-js",
+  "version": "0.1.0",
+  "description": "Browser SDK for facial emotion detection.",
+  "type": "module",
+  "private": true,
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc --noEmit && tsup",
+    "demo": "npm run build && python3 -m http.server 5173",
+    "test": "node --loader tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "audit": "npm audit --audit-level=moderate"
+  },
+  "dependencies": {
+    "@vladmandic/human": "^3.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.12",
+    "tsup": "^8.5.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.4.5"
+  }
+}
