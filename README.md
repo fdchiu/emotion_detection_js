@@ -1,8 +1,8 @@
-# emotion-detection-js
+# emotion-detection-public_js
 
-Browser SDK for facial emotion detection. It wraps
+This browser SDK for facial emotion detection is built as a comparison to AIHumanity's javascript emotion detection SDK. It wraps
 [`@vladmandic/human`](https://github.com/vladmandic/human) with a small API for camera input,
-emotion result normalization, and canvas overlays.
+emotion result normalization, and canvas overlays. 
 
 ## Install
 
@@ -18,6 +18,51 @@ npm test
 npm run build
 npm run audit
 ```
+
+## Accuracy evaluation
+
+```bash
+npm run accuracy
+```
+
+The evaluator runs the bundled `@vladmandic/human` emotion graph against local datasets:
+
+- `/Volumes/msd512/project/oss/fer2013`
+- `/Volumes/msd512/project/oss/ckplus`
+- `/Volumes/msd512/project/oss/jaffe`
+- `/Volumes/msd512/project/oss/hf`
+
+For quick checks:
+
+```bash
+npm run accuracy -- --max-per-dataset 200
+```
+
+By default, FER2013 training rows and HuggingFace train splits are skipped. Pass
+`--include-train` to include them. The evaluator uses pure TensorFlow.js, so full local runs can be
+slow.
+
+### Current accuracy snapshot
+
+The latest local smoke run used:
+
+```bash
+npm run accuracy -- --max-per-dataset 100 --batch-size 64
+```
+
+Results:
+
+| Dataset | Accuracy | Correct / Total |
+| --- | ---: | ---: |
+| FER2013 PublicTest | 67.00% | 67 / 100 |
+| FER2013 PrivateTest | 64.00% | 64 / 100 |
+| CK+ | 24.00% | 24 / 100 |
+| JAFFE | 27.00% | 27 / 100 |
+| HuggingFace AffectNet short val | 53.00% | 53 / 100 |
+| Overall | 47.00% | 235 / 500 |
+
+This evaluates the bundled emotion classifier directly against labeled expression datasets. It does
+not measure browser camera quality, face detection failures, lighting, pose, or end-to-end UX.
 
 ## Browser usage
 

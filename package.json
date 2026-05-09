@@ -19,7 +19,8 @@
   "scripts": {
     "build": "tsc --noEmit && tsup",
     "demo": "npm run build && python3 -m http.server 5173",
-    "test": "node --loader tsx --test test/*.test.ts",
+    "accuracy": "node --import tsx scripts/evaluate-accuracy.ts",
+    "test": "node --import tsx --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "audit": "npm audit --audit-level=moderate"
   },
@@ -27,7 +28,11 @@
     "@vladmandic/human": "^3.3.6"
   },
   "devDependencies": {
+    "@tensorflow/tfjs": "^4.22.0",
     "@types/node": "^20.12.12",
+    "apache-arrow": "^21.1.0",
+    "jpeg-js": "^0.4.4",
+    "pngjs": "^7.0.0",
     "tsup": "^8.5.1",
     "tsx": "^4.21.0",
     "typescript": "^5.4.5"
